@@ -112,11 +112,11 @@ http://127.0.0.1:5000
 
 ## 🖥️ Application Preview
 
-![AI-Powered Resume Scorer UI](static/resume-scorer-ui.png)
+![AI-Powered Resume Scorer UI](./static/resume-scorer-ui.png)
 
 ## 📊 Resume Analysis Results
 
-![Resume Analysis Results](static/resume-scorer-results.png)
+![Resume Analysis Results](./static/resume-scorer-results.png)
 
 ## 📊 Application Results
 
