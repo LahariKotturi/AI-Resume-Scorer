@@ -110,6 +110,10 @@ python app.py
 http://127.0.0.1:5000
 ```
 
+## 🖥️ Application Preview
+
+![AI-Powered Resume Scorer UI](static/resume-scorer-ui.png)
+
 ## 📊 Application Results
 
 The application provides:
