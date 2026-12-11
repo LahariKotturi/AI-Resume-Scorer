@@ -1,257 +1,157 @@
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
-# 🚀 AI-Powered Resume Screening
+# 🚀 AI-Powered Resume Scorer
 
+An AI-powered web application that analyzes resumes against job descriptions and provides intelligent feedback through resume scoring, skill extraction, and job compatibility analysis.
 
+Built using Python, Flask, Machine Learning, Natural Language Processing (NLP), and a responsive web interface.
 
-An intelligent web application that evaluates resumes using **Machine Learning (ML)** and **Natural Language Processing (NLP)** techniques.  
-This project leverages **Flask**, **scikit-learn**, and **TF-IDF Vectorization** to analyze text and generate a professional resume score.
+## 📌 Project Overview
 
----
+The **AI-Powered Resume Scorer** helps candidates understand how well their resumes match specific job requirements.
 
-## 🧩 Project Overview
+Users can upload their resumes and enter a job description. The application analyzes the resume, identifies relevant skills, compares them with required job skills, and generates a resume score with detailed feedback.
 
-The **AI-Powered Resume Screening** app automates resume evaluation to help recruiters and candidates get instant feedback.  
-Users can upload `.pdf` or `.txt` resumes, and the model returns a **score (0–10)** based on keyword density, structure, and overall quality.
+## ✨ Key Features
 
-<p align="center">
-  <img src="static/demo-banner.png" alt="Banner" width="800"/>
-</p>
+- 📄 **Resume Upload:** Upload resumes in PDF and TXT formats.
+- 📝 **Job Description Input:** Enter the target job description for analysis.
+- 📊 **Resume Scoring:** Generate a resume score out of 10.
+- 🧠 **Candidate Skill Extraction:** Identify skills mentioned in the uploaded resume.
+- 🎯 **Required Skills Identification:** Extract important skills from the job description.
+- ⚠️ **Missing Skills Detection:** Identify skills required by the job but missing from the resume.
+- 💼 **Job Compatibility Analysis:** Evaluate how well the candidate's skills match the job requirements.
+- 👤 **Candidate Information:** Display the candidate's name in the analysis results.
+- 🌌 **Interactive UI:** Dark-themed interface with animated visual effects.
 
----
+## 🛠️ Technology Stack
 
-## 🧠 Features
+| Component | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Machine Learning | Scikit-learn |
+| NLP | TF-IDF and text processing |
+| Frontend | HTML, CSS, JavaScript |
+| PDF Processing | PyPDF2 |
+| Data Processing | NumPy, Pandas |
+| Model Storage | Joblib / Pickle |
+| Containerization | Docker |
 
-- 📂 Upload resumes in `.pdf` or `.txt` formats  
-- 🧠 ML model built with **TF-IDF + Classification Algorithm**  
-- 🧾 Text extraction from PDFs using **PyPDF2**  
-- 🌌 Dark animated UI with falling stars ✨  
-- 🐳 Containerized via Docker for consistent deployment  
-- ⚡ Lightweight Flask backend (runs on any OS)
+## ⚙️ How the Application Works
 
----
+1. The user uploads a resume.
+2. The user enters a job description.
+3. The application extracts text from the resume.
+4. Resume content is analyzed to identify candidate skills.
+5. Job description content is analyzed to identify required skills.
+6. Candidate skills are compared with job requirements.
+7. Missing skills are identified.
+8. The application generates a resume score and job compatibility result.
+9. Results are displayed through the web interface.
 
-## 🧰 Tech Stack
+## 🏗️ Project Structure
 
-| Layer | Tools / Frameworks |
-|-------|--------------------|
-| **Frontend** | HTML, CSS (Dark theme + animation) |
-| **Backend** | Flask (Python Web Framework) |
-| **ML Model** | scikit-learn, TF-IDF |
-| **Data Handling** | NumPy, Pandas |
-| **Packaging** | Joblib |
-| **Deployment** | Docker |
-
----
-
-## 🧾 Architecture Diagram
-
-```
-          ┌───────────────────────────┐
-          │        Frontend UI        │
-          │ (HTML, CSS - Animated UI) │
-          └────────────┬──────────────┘
-                       │
-                       ▼
-             ┌───────────────────┐
-             │     Flask API     │
-             │  (app.py server)  │
-             └───────────────────┘
-                       │
-                       ▼
-            ┌────────────────────┐
-            │   ML Model (pkl)   │
-            │ TF-IDF + Classifier│
-            └────────────────────┘
-                       │
-                       ▼
-           ┌──────────────────────────┐
-           │  Score & Candidate Name  │
-           └──────────────────────────┘
-```
-
----
-
-## 🧩 Folder Structure
-
-```
-AI-Powered-Resume-Screening/
+```text
+AI-Resume-Scorer/
 │
-├── app.py                # Main Flask app
-├── model.pkl             # Trained ML model
-├── tfidf.pkl             # TF-IDF vectorizer
-├── requirements.txt      # Dependencies
-├── Dockerfile            # Docker setup
-├── .dockerignore         # Ignore rules for Docker
+├── app.py
+├── model.pkl
+├── tfidf.pkl
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+│
 ├── templates/
-│   └── index.html        # Frontend UI
+│   └── index.html
+│
 ├── static/
-│   ├── style.css         # Custom styling + animation
-│   ├── demo1.png         # Upload screenshot
-│   ├── demo2.png         # Result screenshot
-│   └── demo-banner.png   # Header banner
+│   └── style.css
+│
 └── README.md
 ```
 
----
+## 💻 Installation and Execution
 
-## 💻 Run the Application Locally
+### 1. Clone the Repository
 
-### 🪶 Clone the Repository
 ```bash
-git clone https://github.com/mudavathAkshay/AI-Powered-Resume-Screening.git
-cd AI-Powered-Resume-Screening
+git clone https://github.com/LahariKotturi/AI-Resume-Scorer.git
+cd AI-Resume-Scorer
 ```
 
-### 🧱 Create and Activate Virtual Environment
+### 2. Create a Virtual Environment
+
 ```bash
-python -m venv venv
-venv\Scripts\activate     # On Windows
-source venv/bin/activate  # On Mac/Linux
+python -m venv myenv
 ```
 
-### 📦 Install Dependencies
+### 3. Activate the Environment
+
+For Windows PowerShell:
+
+```bash
+myenv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### ▶️ Run Flask App
+### 5. Run the Application
+
 ```bash
 python app.py
 ```
 
-Then open 👉 [http://localhost:5000](http://localhost:5000)
+### 6. Open in Browser
 
----<img width="1920" height="920" alt="Screenshot (42)" src="https://github.com/user-attachments/assets/d3db7970-2613-4c82-b8b5-d8e32fbd4b1a" />
-
-
-## 🐳 Running in Docker
-
-### 🧩 Build Docker Image
-```bash
-docker build -t resume-app .
+```text
+http://127.0.0.1:5000
 ```
 
-### 🚀 Run the Container
-```bash
-docker run -p 5000:5000 resume-app
-```
+## 📊 Application Results
 
-Then open your browser at 👉 [http://localhost:5000](http://localhost:5000)
+The application provides:
 
----
+- Resume score out of 10.
+- Candidate skills.
+- Required job skills.
+- Missing skills.
+- Job compatibility analysis.
 
-## 🧠 Model Overview
+## 🎯 Project Objectives
 
-The ML model uses **TF-IDF (Term Frequency–Inverse Document Frequency)** to extract text features from resumes and a **classifier** trained on labeled resume data.  
-This enables prediction of resume quality, relevancy, and skill presence.
+- Automate resume evaluation.
+- Improve understanding of job requirements.
+- Help candidates identify missing technical skills.
+- Provide insights into resume and job compatibility.
+- Demonstrate the practical application of AI, ML, and NLP.
 
----
+## 🔮 Future Enhancements
 
-## 📊 Example Screens
+- Support for DOCX resume uploads.
+- Advanced semantic matching using transformer models.
+- Personalized recommendations for missing skills.
+- Resume improvement suggestions.
+- Recruiter dashboard.
+- Cloud deployment.
 
-| Upload Page | Result Page |
-|--------------|-------------|
-| ![Upload Page](static/demo1.png) | ![Result Page](static/demo2.png) |
+## 👩‍💻 Author
 
----
+**Lahari Kotturi**
 
-## 🧪 Testing the Application
+Data Science Undergraduate | AI & ML Enthusiast
 
-Once running, upload sample `.pdf` or `.txt` resumes to test:
-- Try with different career domains (Data Science, Developer, etc.)
-- Observe changes in the predicted score
+GitHub: [LahariKotturi](https://github.com/LahariKotturi)
 
----
+## 📚 Technologies and Documentation
 
-## 📜 Requirements
-
-| Package | Version |
-|----------|----------|
-| Flask | 3.0.0 |
-| joblib | 1.3.2 |
-| PyPDF2 | 3.0.1 |
-| scikit-learn | 1.4.0 |
-| numpy | 1.26.4 |
-| pandas | 2.2.1 |
-| gunicorn | 21.2.0 |
-
----
-
-## 🔧 Build a Container Image (Advanced)
-
-You can use the Dockerfile provided to create a standalone container image:
-
-```bash
-docker build -t resume-screening-app .
-docker run -d -p 5000:5000 resume-screening-app
-```
+- [Python](https://www.python.org/)
+- [Flask](https://flask.palletsprojects.com/)
+- [Scikit-learn](https://scikit-learn.org/)
+- [PyPDF2](https://pypdf2.readthedocs.io/)
+- [Docker](https://docs.docker.com/)
 
 ---
 
-## 🧠 Troubleshooting
-
-| Issue | Possible Fix |
-|--------|---------------|
-| `ModuleNotFoundError: No module named 'flask'` | Run `pip install flask` |
-| `ModuleNotFoundError: No module named 'sklearn'` | Install `scikit-learn` (not `sklearn`) |
-| Permission denied on venv | Run PowerShell as Administrator |
-| Flask not starting | Check `app.run(host='0.0.0.0', port=5000)` in `app.py` |
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!  
-Feel free to open a [Pull Request](https://github.com/mudavathAkshay/AI-Powered-Resume-Screening/pulls) or [Issue](https://github.com/mudavathAkshay/AI-Powered-Resume-Screening/issues).
-
-**Contribution Steps:**
-1. Fork the repository  
-2. Create your feature branch  
-   ```bash
-   git checkout -b feature/your-feature
-   ```
-3. Commit changes  
-   ```bash
-   git commit -m "Add new feature"
-   ```
-4. Push and open a PR
-
----
-
-## 📚 Documentation
-
-- [Flask Documentation](https://flask.palletsprojects.com/)
-- [scikit-learn Documentation](https://scikit-learn.org/stable/)
-- [Docker Reference](https://docs.docker.com/)
-- [PyPDF2 Docs](https://pypdf2.readthedocs.io/en/latest/)
-
----
-
-## 🧑‍💻 Author
-
-**✨ Project done by [Akshay](https://www.linkedin.com/in/mudavath-akshay/)**  
-_Data Scientist | AI Developer | Python Enthusiast_  
-
-📧 **Email:** yourname@example.com  
-🔗 **GitHub:** [github.com/mudavathAkshay](https://github.com/mudavathAkshay)  
-💼 **LinkedIn:** [linkedin.com/in/mudavath-akshay](https://www.linkedin.com/in/mudavath-akshay/)
-
----
-
-## 🪄 Future Enhancements
-
-- Add support for `.docx` file parsing  
-- Deploy to cloud (Render / AWS / Heroku)  
-- Integrate OpenAI for text-based scoring  
-- Create HR dashboard for analytics  
-
----
-
-## 🧾 License
-
-This project is licensed under the [MIT License](LICENSE) — feel free to use and modify for your own learning and projects.
-
----
-
-> “Built with ❤️, Flask, and Machine Learning by Akshay.”
