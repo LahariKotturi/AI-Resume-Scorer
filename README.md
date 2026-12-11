@@ -114,6 +114,10 @@ http://127.0.0.1:5000
 
 ![AI-Powered Resume Scorer UI](static/resume-scorer-ui.png)
 
+## 📊 Resume Analysis Results
+
+![Resume Analysis Results](static/resume-scorer-results.png)
+
 ## 📊 Application Results
 
 The application provides:
